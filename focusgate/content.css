@@ -1,0 +1,52 @@
+/* FocusGate: <html> に付けたフラグ属性で YouTube の誘惑要素を隠す */
+
+/* ホームのおすすめ */
+html[data-fg-hide-home] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer,
+html[data-fg-hide-home] ytd-browse[page-subtype="home"] #chips-wrapper,
+html[data-fg-hide-home] ytm-browse ytm-rich-grid-renderer {
+  display: none !important;
+}
+
+/* 再生ページ右側の関連動画（再生リストは残す） */
+html[data-fg-hide-related] ytd-watch-flexy #related,
+html[data-fg-hide-related] ytd-watch-next-secondary-results-renderer,
+html[data-fg-hide-related] ytm-item-section-renderer[section-identifier="related-items"] {
+  display: none !important;
+}
+
+/* 終了画面・カードのおすすめ */
+html[data-fg-hide-endscreen] .ytp-endscreen-content,
+html[data-fg-hide-endscreen] .videowall-endscreen,
+html[data-fg-hide-endscreen] .ytp-ce-element,
+html[data-fg-hide-endscreen] .ytp-fullscreen-grid,
+html[data-fg-hide-endscreen] .ytp-autonav-endscreen-countdown-overlay,
+html[data-fg-hide-endscreen] .ytp-pause-overlay {
+  display: none !important;
+}
+
+/* ショート */
+html[data-fg-hide-shorts] ytd-reel-shelf-renderer,
+html[data-fg-hide-shorts] ytd-rich-shelf-renderer[is-shorts],
+html[data-fg-hide-shorts] ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html[data-fg-hide-shorts] grid-shelf-view-model,
+html[data-fg-hide-shorts] ytd-video-renderer:has(a[href^="/shorts/"]),
+html[data-fg-hide-shorts] ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html[data-fg-hide-shorts] ytd-guide-entry-renderer:has(a[title="ショート"]),
+html[data-fg-hide-shorts] ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+html[data-fg-hide-shorts] ytd-mini-guide-entry-renderer[aria-label="ショート"],
+html[data-fg-hide-shorts] ytm-reel-shelf-renderer,
+html[data-fg-hide-shorts] ytm-shorts-lockup-view-model {
+  display: none !important;
+}
+
+/* コメント欄 */
+html[data-fg-hide-comments] ytd-comments#comments,
+html[data-fg-hide-comments] ytm-comment-section-renderer {
+  display: none !important;
+}
+
+/* ゲート表示中は背後のスクロールを止める */
+html[data-fg-locked],
+html[data-fg-locked] body {
+  overflow: hidden !important;
+}

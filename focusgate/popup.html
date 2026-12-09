@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>FocusGate</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="icons/icon48.png" alt=""> FocusGate</div>
+    <div class="date" id="date"></div>
+  </header>
+
+  <section id="idle" class="main" hidden>
+    <label for="task" class="label">これから何をやる？</label>
+    <textarea id="task" rows="2" maxlength="80" placeholder="例：企画書の第2章を書き上げる"></textarea>
+    <p class="hint">具体的に書くほど、YouTubeを開いたときに効きます。</p>
+    <div class="label">時間</div>
+    <div class="chips" id="durations">
+      <button data-min="15">15分</button>
+      <button data-min="25" class="on">25分</button>
+      <button data-min="50">50分</button>
+      <button data-min="90">90分</button>
+    </div>
+    <button id="start" class="primary" disabled>集中をはじめる</button>
+  </section>
+
+  <section id="active" class="main" hidden>
+    <div class="label">いまやること</div>
+    <div class="task" id="curTask"></div>
+    <div class="clock" id="clock">0:00</div>
+    <div class="bar"><i id="progress"></i></div>
+    <p class="hint">集中タイム中は、YouTubeの動画を見るのに「必要な理由」を書く必要があります。ショートとホームは閉じています。</p>
+    <button id="stop" class="link">途中でやめる</button>
+  </section>
+
+  <section class="stats">
+    <h2>今日</h2>
+    <div class="grid">
+      <div><b id="sYt">0</b><span>YouTube（分）</span></div>
+      <div><b id="sFocus">0</b><span>集中（分）</span></div>
+      <div><b id="sReturned">0</b><span>引き返した</span></div>
+    </div>
+    <div id="limitRow" class="limit" hidden>
+      <div class="limit-text"><span>1日の上限</span><span id="limitText"></span></div>
+      <div class="bar thin"><i id="limitBar"></i></div>
+    </div>
+    <div class="week-head">この7日間のYouTube</div>
+    <div class="week" id="week"></div>
+  </section>
+
+  <details id="logBox">
+    <summary>見た理由のメモ</summary>
+    <ul id="log"></ul>
+    <p class="empty" id="logEmpty">集中タイム中に「必要」として見た動画と理由がここに残ります。</p>
+  </details>
+
+  <details>
+    <summary>設定</summary>
+    <div class="settings">
+      <label class="row"><span>ホームのおすすめを隠す</span><input type="checkbox" data-key="hideHome"></label>
+      <label class="row"><span>関連動画を隠す</span><input type="checkbox" data-key="hideRelated"></label>
+      <label class="row"><span>ショートを隠す</span><input type="checkbox" data-key="hideShorts"></label>
+      <label class="row"><span>終了画面のおすすめを隠す</span><input type="checkbox" data-key="hideEndscreen"></label>
+      <label class="row"><span>自動再生をオフにする</span><input type="checkbox" data-key="stopAutoplay"></label>
+      <label class="row"><span>コメント欄を隠す</span><input type="checkbox" data-key="hideComments"></label>
+      <label class="row"><span>1日の上限（分・0で無制限）</span><input type="number" id="dailyLimitMin" min="0" max="600" step="5"></label>
+    </div>
+  </details>
+
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
