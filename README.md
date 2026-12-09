@@ -65,6 +65,18 @@ Edge や Brave など、Chromium系のブラウザでも同じ手順で使えま
 
 > v1.0 から更新する場合は、`chrome://extensions` で FocusGate の更新ボタン（↻）を押してください。設定と記録は引き継がれます。
 
+## iPhone版（FocusGate Lite）
+
+iPhone の Safari 用に、無料アプリ **Userscripts** の上で動く版もあります。Mac や Xcode は不要です。
+誘惑サイトを開いたときの確認画面から、そのまま集中タイムを始められます。
+
+<p>
+  <img src="docs/images/ios-entry.png" width="24%" alt="ちょっと待って">
+  <img src="docs/images/ios-watch.png" width="24%" alt="この動画は必要？">
+</p>
+
+入れ方と設定は [ios/README.md](ios/README.md) を見てください。
+
 ## 技術的なポイント
 
 - **Manifest V3**：Service Worker と `chrome.alarms` で集中タイムを管理しています。ブラウザがService Workerを止めても、終了時刻をストレージに保存しておくので時間がズレません
@@ -74,7 +86,7 @@ Edge や Brave など、Chromium系のブラウザでも同じ手順で使えま
 - **キー操作の横取り防止**：関所を表示している間は、`window` のキャプチャ段階でキーイベントを止めています。理由を入力しているときにスペースキーで裏の動画が再生されたりしません
 - **記録の直列化**：複数のタブから同時に閲覧時間が送られてきても数がズレないように、Service Worker側で書き込みを1つずつ順番に処理しています
 - **必要最小限の権限**：いま開いているサイトの追加には `tabs` ではなく `activeTab` 権限を使い、ポップアップを開いたタブのURLだけを読みます
-- **E2Eテスト**：Playwright で拡張機能を読み込んだChromeを起動し、YouTube・X・CSPの厳しいサイトなどを模したページで32項目を自動で確認しています（`tests/e2e.py`）
+- **E2Eテスト**：Playwright で拡張機能を読み込んだChromeを起動し、YouTube・X・CSPの厳しいサイトなどを模したページで32項目を自動で確認しています（`tests/e2e.py`）。iPhone版は、Userscripts の GM API を模擬して iPhone の画面サイズで25項目を確認しています（`tests/e2e_ios.py`）
 
 ## 権限について
 
@@ -96,7 +108,9 @@ youtube.css          YouTubeのおすすめ類を隠す
 popup.html/.css/.js  ツールバーのポップアップ
 options.html/.css/.js 設定ページ（サイトの管理・YouTube設定）
 shared.js            共通の設定値と関数
-tests/e2e.py         Playwright による動作確認
+ios/focusgate.user.js iPhone版（Userscripts 用の1ファイル）
+tests/e2e.py         Playwright による動作確認（PC版）
+tests/e2e_ios.py     Playwright による動作確認（iPhone版）
 ```
 
 ## プライバシー
@@ -109,6 +123,7 @@ tests/e2e.py         Playwright による動作確認
 
 ## 更新履歴
 
+- **iPhone版 Lite 1.0.0**：Safari（Userscripts）で動く iPhone 版を追加
 - **v1.1.0**：YouTube以外のすべてのサイトに対応。誘惑サイト・許可サイトの管理、2つのモード、設定ページ、サイト別の記録を追加
 - **v1.0.0**：YouTube向けの最初のバージョン
 
