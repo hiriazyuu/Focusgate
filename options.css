@@ -1,0 +1,53 @@
+:root {
+  --bg: #FBFAF7;
+  --ink: #1F1E1C;
+  --muted: #77736B;
+  --line: #E6E3DC;
+  --soft: #F0EEE8;
+  --accent: #2F5D4A;
+  --accent-soft: #E3EEE8;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", system-ui, sans-serif;
+  font-size: 14px; -webkit-font-smoothing: antialiased;
+}
+main { max-width: 640px; margin: 0 auto; padding: 40px 24px 80px; }
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; }
+.brand img { width: 28px; height: 28px; }
+.saved { font-size: 12px; color: var(--accent); opacity: 0; transition: opacity .2s; }
+.saved.show { opacity: 1; }
+
+section { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; margin-bottom: 16px; }
+section.dim { opacity: .55; }
+h2 { font-size: 15px; margin: 0 0 8px; }
+.desc { color: var(--muted); font-size: 12px; line-height: 1.7; margin: 0 0 14px; }
+code { background: var(--soft); border-radius: 4px; padding: 1px 5px; font-size: 11px; }
+
+.modes { display: grid; gap: 10px; }
+.mode { display: flex; gap: 12px; align-items: flex-start; border: 1.5px solid var(--line); border-radius: 12px; padding: 14px; cursor: pointer; }
+.mode:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.mode input { accent-color: var(--accent); margin-top: 3px; }
+.mode span { display: grid; gap: 4px; }
+.mode small { color: var(--muted); font-size: 12px; line-height: 1.6; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.chip { display: inline-flex; align-items: center; gap: 4px; background: var(--soft); border-radius: 999px; padding: 5px 6px 5px 12px; font-size: 13px; }
+.chip button { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 15px; line-height: 1; padding: 2px 6px; border-radius: 999px; }
+.chip button:hover { background: #E2DFD7; color: var(--ink); }
+.chips .none { color: var(--muted); font-size: 12px; }
+
+.add { display: flex; gap: 8px; }
+.add input { flex: 1; font: inherit; border: 1.5px solid #D9D6CE; border-radius: 10px; padding: 9px 12px; outline: none; }
+.add input:focus { border-color: var(--accent); }
+.add input.error { border-color: #B5523B; }
+.add button { font: inherit; font-weight: 700; border: 0; border-radius: 10px; padding: 9px 18px; background: var(--accent); color: #fff; cursor: pointer; }
+
+.row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 9px 0; cursor: pointer; border-top: 1px solid var(--soft); }
+.row:first-of-type { border-top: 0; }
+.row input[type=checkbox] { accent-color: var(--accent); width: 18px; height: 18px; flex: none; }
+.row input[type=number] { width: 72px; font: inherit; padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 8px; text-align: right; }
+.link { font: inherit; font-size: 12px; background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; padding: 0; }

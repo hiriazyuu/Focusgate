@@ -1,0 +1,5 @@
+/* FocusGate: 関所を表示している間は、背後のページをスクロールさせない（全サイト共通） */
+html[data-fg-locked],
+html[data-fg-locked] body {
+  overflow: hidden !important;
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>FocusGate の設定</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand"><img src="icons/icon48.png" alt=""> FocusGate の設定</div>
+      <span class="saved" id="saved">保存しました</span>
+    </header>
+
+    <section>
+      <h2>集中タイムの対象</h2>
+      <div class="modes">
+        <label class="mode">
+          <input type="radio" name="scope" value="list">
+          <span>
+            <b>誘惑サイトだけ</b>
+            <small>下の「誘惑サイト」を開いたときだけ、理由を聞きます。はじめての方におすすめ。</small>
+          </span>
+        </label>
+        <label class="mode">
+          <input type="radio" name="scope" value="all">
+          <span>
+            <b>許可サイト以外のすべて</b>
+            <small>作業に使うサイト以外は、どのサイトでも理由を聞きます。ネットサーフィン全般を止めたいとき。</small>
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <section>
+      <h2>誘惑サイト</h2>
+      <p class="desc">つい開いてしまうサイト。見ていた時間が記録され、1日の上限の対象になります。サブドメインも含みます（例：<code>x.com</code> なら <code>pro.x.com</code> も）。</p>
+      <div class="chips" id="sites"></div>
+      <form class="add" data-list="sites">
+        <input type="text" placeholder="例：x.com または https://www.instagram.com/" autocomplete="off">
+        <button type="submit">追加</button>
+      </form>
+    </section>
+
+    <section id="allowSection">
+      <h2>許可サイト</h2>
+      <p class="desc">「許可サイト以外のすべて」を選んでいるときも、集中タイム中にそのまま開けるサイト。作業や調べものに使うサイトを入れておきます。</p>
+      <div class="chips" id="allowSites"></div>
+      <form class="add" data-list="allowSites">
+        <input type="text" placeholder="例：docs.google.com" autocomplete="off">
+        <button type="submit">追加</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>1日の上限</h2>
+      <label class="row">
+        <span>誘惑サイトの合計が、この時間を超えたら確認する</span>
+        <span><input type="number" id="dailyLimitMin" min="0" max="600" step="5"> 分</span>
+      </label>
+      <p class="desc">0 にすると上限なし。超えると「今日はここまでにする / あと5分だけ」を選ぶ画面が出ます。</p>
+    </section>
+
+    <section>
+      <h2>YouTube</h2>
+      <label class="row"><span>ホームのおすすめを隠して、検索窓を出す</span><input type="checkbox" data-key="hideHome"></label>
+      <label class="row"><span>再生ページの関連動画を隠す</span><input type="checkbox" data-key="hideRelated"></label>
+      <label class="row"><span>ショートを隠す</span><input type="checkbox" data-key="hideShorts"></label>
+      <label class="row"><span>終了画面のおすすめを隠す</span><input type="checkbox" data-key="hideEndscreen"></label>
+      <label class="row"><span>自動再生をオフにする</span><input type="checkbox" data-key="stopAutoplay"></label>
+      <label class="row"><span>コメント欄を隠す</span><input type="checkbox" data-key="hideComments"></label>
+    </section>
+
+    <section>
+      <button class="link" id="reset">誘惑サイトと許可サイトを初期状態に戻す</button>
+    </section>
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -32,7 +32,7 @@ const inc = (day, k, n = 1) => { day[k] = (day[k] || 0) + n; };
 async function startSession(task, minutes) {
   const now = Date.now();
   const session = { task, minutes, startAt: now, endAt: now + minutes * 60000 };
-  await chrome.storage.local.set({ session, allowed: {} });
+  await chrome.storage.local.set({ session, allowed: {}, allowedHosts: {} });
   await chrome.alarms.create(END_ALARM, { when: session.endAt });
   await updateDay((d) => inc(d, 'sessions'));
   await updateBadge();
@@ -43,7 +43,7 @@ async function endSession(completed) {
   const { session } = await chrome.storage.local.get('session');
   if (!session) return;
   const focusedMin = Math.round((Math.min(Date.now(), session.endAt) - session.startAt) / 60000);
-  await chrome.storage.local.set({ session: null, allowed: {} });
+  await chrome.storage.local.set({ session: null, allowed: {}, allowedHosts: {} });
   await chrome.alarms.clear(END_ALARM);
   await updateDay((d) => {
     inc(d, 'focusMinutes', Math.max(0, focusedMin));
@@ -104,8 +104,14 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         return startSession(String(msg.task).slice(0, 80), Number(msg.minutes) || 25);
       case 'end':
         return endSession(false);
-      case 'watch': // YouTubeを見ていた秒数
-        return updateDay((d) => inc(d, 'ytSeconds', Math.min(10, Number(msg.seconds) || 0)));
+      case 'watch': { // 誘惑サイトを見ていた秒数（サイト別）
+        const host = FG.normHost(msg.host);
+        if (!host) return;
+        return updateDay((d) => {
+          d.sites = d.sites || {};
+          inc(d.sites, host, Math.min(10, Number(msg.seconds) || 0));
+        });
+      }
       case 'stat':
         if (['returned', 'allowed', 'snoozed'].includes(msg.key)) {
           return updateDay((d) => inc(d, msg.key));
